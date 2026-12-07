@@ -1,0 +1,21 @@
+{
+  "name": "postman-newman-books-api",
+  "version": "1.0.0",
+  "description": "Testes automatizados de API REST para a Simple Books API utilizando Postman e Newman.",
+  "scripts": {
+    "test": "newman run collections/books-api.postman_collection.json -e environments/books-api.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/newman-report.html --reporter-htmlextra-title \"Books API - Relatório de Testes\""
+  },
+  "keywords": [
+    "qa",
+    "api-testing",
+    "postman",
+    "newman",
+    "rest-api"
+  ],
+  "author": "Allan Christian",
+  "license": "ISC",
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

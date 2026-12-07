@@ -1,0 +1,613 @@
+{
+  "info": {
+    "_postman_id": "16e75708-bee0-42b0-8e39-98a189097d47",
+    "name": "Books API",
+    "description": "Coleção de testes automatizados de API REST para a Simple Books API, cobrindo status, autenticação Bearer, consulta de livros, CRUD completo de reservas e cenários negativos básicos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Status",
+      "item": [
+        {
+          "name": "Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response possui campos obrigatórios\", function () {",
+                  "  pm.expect(response).to.have.property(\"status\");",
+                  "});",
+                  "",
+                  "pm.test(\"O campo 'status' é 'OK'\", function () {",
+                  "  pm.expect(response.status).to.eql(\"OK\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Token de Acesso",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const randomEmail = \"qa.books.\" + Date.now() + \"@example.com\";",
+                  "pm.environment.set(\"clientEmail\", randomEmail);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response possui campos obrigatórios\", function () {",
+                  "  pm.expect(response).to.have.property(\"accessToken\");",
+                  "});",
+                  "",
+                  "pm.environment.set(\"accessToken\", response.accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientName\": \"QA Automation\",\n  \"clientEmail\": \"{{clientEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api-clients/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api-clients",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Listar livros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Possui campos obrigatórios\", function () {",
+                  "  response.forEach(function (book) {",
+                  "    pm.expect(book).to.have.property(\"id\");",
+                  "    pm.expect(book).to.have.property(\"name\");",
+                  "    pm.expect(book).to.have.property(\"type\");",
+                  "    pm.expect(book).to.have.property(\"available\");",
+                  "  });",
+                  "});",
+                  "",
+                  "pm.test(\"Tipos de dados corretos\", function () {",
+                  "  response.forEach(function (book) {",
+                  "    pm.expect(book.id).to.be.a(\"number\");",
+                  "    pm.expect(book.name).to.be.a(\"string\");",
+                  "    pm.expect(book.type).to.be.a(\"string\");",
+                  "    pm.expect(book.available).to.be.a(\"boolean\");",
+                  "  });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar livro único",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Possui campos obrigatórios\", function () {",
+                  "  pm.expect(response).to.have.property(\"id\");",
+                  "  pm.expect(response).to.have.property(\"name\");",
+                  "  pm.expect(response).to.have.property(\"author\");",
+                  "  pm.expect(response).to.have.property(\"type\");",
+                  "  pm.expect(response).to.have.property(\"price\");",
+                  "});",
+                  "",
+                  "pm.test(\"Tipos de dados corretos\", function () {",
+                  "  pm.expect(response.id).to.be.a(\"number\");",
+                  "  pm.expect(response.name).to.be.a(\"string\");",
+                  "  pm.expect(response.author).to.be.a(\"string\");",
+                  "  pm.expect(response.price).to.be.a(\"number\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/:bookid",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                ":bookid"
+              ],
+              "variable": [
+                {
+                  "key": "bookid",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reservations",
+      "item": [
+        {
+          "name": "Criar reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 201\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Possui campos obrigatórios\", function () {",
+                  "  pm.expect(response).to.have.property(\"created\");",
+                  "  pm.expect(response).to.have.property(\"orderId\");",
+                  "});",
+                  "",
+                  "pm.test(\"Tipos de dados corretos\", function () {",
+                  "  pm.expect(response.created).to.be.a(\"boolean\");",
+                  "  pm.expect(response.orderId).to.be.a(\"string\");",
+                  "});",
+                  "",
+                  "pm.environment.set(\"orderId\", response.orderId);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": 1,\n  \"customerName\": \"Christian\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar reservas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Possui campos obrigatórios\", function () {",
+                  "  response.forEach(function (order) {",
+                  "    pm.expect(order).to.have.property(\"id\");",
+                  "    pm.expect(order).to.have.property(\"bookId\");",
+                  "    pm.expect(order).to.have.property(\"customerName\");",
+                  "    pm.expect(order).to.have.property(\"quantity\");",
+                  "    pm.expect(order).to.have.property(\"timestamp\");",
+                  "  });",
+                  "});",
+                  "",
+                  "pm.test(\"Tipos de dados corretos\", function () {",
+                  "  response.forEach(function (order) {",
+                  "    pm.expect(order.id).to.be.a(\"string\");",
+                  "    pm.expect(order.bookId).to.be.a(\"number\");",
+                  "    pm.expect(order.customerName).to.be.a(\"string\");",
+                  "    pm.expect(order.quantity).to.be.a(\"number\");",
+                  "    pm.expect(order.timestamp).to.be.a(\"number\");",
+                  "  });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar uma reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Possui campos obrigatórios\", function () {",
+                  "  pm.expect(response).to.have.property(\"id\");",
+                  "  pm.expect(response).to.have.property(\"bookId\");",
+                  "  pm.expect(response).to.have.property(\"customerName\");",
+                  "  pm.expect(response).to.have.property(\"quantity\");",
+                  "  pm.expect(response).to.have.property(\"timestamp\");",
+                  "});",
+                  "",
+                  "pm.test(\"Tipos de dados corretos\", function () {",
+                  "  pm.expect(response.id).to.be.a(\"string\");",
+                  "  pm.expect(response.bookId).to.be.a(\"number\");",
+                  "  pm.expect(response.customerName).to.be.a(\"string\");",
+                  "  pm.expect(response.quantity).to.be.a(\"number\");",
+                  "  pm.expect(response.timestamp).to.be.a(\"number\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/{{orderId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 204\", function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"O corpo da resposta é vazio\", function () {",
+                  "  pm.expect(pm.response.text()).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Gustavo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders/{{orderId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remover reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 204\", function () {",
+                  "  pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"O corpo da resposta é vazio\", function () {",
+                  "  pm.expect(pm.response.text()).to.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/{{orderId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative Scenarios",
+      "item": [
+        {
+          "name": "Buscar livro inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 404\", function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"Retorna mensagem de erro\", function () {",
+                  "  const response = pm.response.json();",
+                  "  pm.expect(response).to.have.property(\"error\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/books/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar reservas sem autenticação",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 401\", function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"O tempo de resposta é inferior a 3000 ms\", function () {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "",
+                  "pm.test(\"Retorna mensagem de erro\", function () {",
+                  "  const response = pm.response.json();",
+                  "  pm.expect(response).to.have.property(\"error\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  }
+}
