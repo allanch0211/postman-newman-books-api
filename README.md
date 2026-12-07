@@ -58,19 +58,19 @@ postman-newman-books-api/
 
 Documentação detalhada em [`docs/casos-de-teste.md`](docs/casos-de-teste.md):
 
-| Pasta | Método | Endpoint | Status Esperado |
+| Módulo | Método | Endpoint | Status Esperado |
 | --- | --- | --- | --- |
 | Status | `GET` | `/status` | `200 OK` |
-| Authentication | `POST` | `/api-clients/` | `201 Created` |
-| Books | `GET` | `/books` | `200 OK` |
-| Books | `GET` | `/books/:bookid` | `200 OK` |
-| Reservations | `POST` | `/orders` | `201 Created` |
-| Reservations | `GET` | `/orders` | `200 OK` |
-| Reservations | `GET` | `/orders/{{orderId}}` | `200 OK` |
-| Reservations | `PATCH` | `/orders/{{orderId}}` | `204 No Content` |
-| Reservations | `DELETE` | `/orders/{{orderId}}` | `204 No Content` |
-| Negative Scenarios | `GET` | `/books/9999` | `404 Not Found` |
-| Negative Scenarios | `GET` | `/orders` (sem token) | `401 Unauthorized` |
+| Autenticação | `POST` | `/api-clients/` | `201 Created` |
+| Livros | `GET` | `/books` | `200 OK` |
+| Livros | `GET` | `/books/:bookid` | `200 OK` |
+| Reservas | `POST` | `/orders` | `201 Created` |
+| Reservas | `GET` | `/orders` | `200 OK` |
+| Reservas | `GET` | `/orders/{{orderId}}` | `200 OK` |
+| Reservas | `PATCH` | `/orders/{{orderId}}` | `204 No Content` |
+| Reservas | `DELETE` | `/orders/{{orderId}}` | `204 No Content` |
+| Cenários Negativos | `GET` | `/books/9999` | `404 Not Found` |
+| Cenários Negativos | `GET` | `/orders` (sem token) | `401 Unauthorized` |
 
 ## Evidências de Execução
 
@@ -81,3 +81,10 @@ Documentação detalhada em [`docs/casos-de-teste.md`](docs/casos-de-teste.md):
 ### Collection Runner (Postman)
 
 ![Execução no Postman Runner](docs/images/postman-runner.png)
+
+## 👤 Autor
+
+Desenvolvido por **Allan Christian**
+
+- LinkedIn: [Allan Christian](https://www.linkedin.com/in/allan-christian-382199125/)
+- GitHub: [@allanch0211](https://github.com/allanch0211)
